@@ -1,0 +1,299 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --red: #e63946;
+  --red-hover: #cc2f3c;
+  --black: #1a1a1a;
+  --white: #ffffff;
+  --gray-btn: #c8c8c8;
+  --gray-text: #6b7280;
+  --text: #1a1a1a;
+  --text-light: #4b5563;
+  --warning-red: #e63946;
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+html, body {
+  min-height: 100vh;
+  background: var(--black);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── App shell: max-width phone frame ── */
+
+.app-shell {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* ── NETPLAY header (dark section with logo) ── */
+
+.netplay-header {
+  background: var(--black);
+  padding: 40px 24px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.netplay-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.logo-netplay {
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--red);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  font-style: italic;
+}
+
+.logo-originals {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+}
+
+/* ── Content card (white area) ── */
+
+.content-card {
+  background: var(--white);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+/* ── T&C body ── */
+
+.tc-body {
+  flex: 1;
+  padding: 20px 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tc-heading {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.tc-warning {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--warning-red);
+  line-height: 1.55;
+}
+
+.tc-section-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+.tc-list {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tc-item {
+  font-size: 13px;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+/* ── PEMBERITAHUAN block ── */
+
+.pemberitahuan {
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.pemberitahuan-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+
+.pemberitahuan-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.pemberitahuan-text {
+  font-size: 12px;
+  color: var(--gray-text);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.tc-checkbox {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  accent-color: var(--red);
+  cursor: pointer;
+}
+
+/* ── Bottom action (sticky button area) ── */
+
+.bottom-action {
+  padding: 16px 20px 28px;
+  flex-shrink: 0;
+}
+
+/* ── Buttons ── */
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 28px;
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s, transform 0.1s;
+  letter-spacing: 0.01em;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--red);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--red-hover);
+}
+
+.btn-disabled {
+  background: var(--gray-btn);
+  color: var(--white);
+  cursor: not-allowed;
+}
+
+/* ── Centered states (loading / success / error) ── */
+
+.center-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 28px 24px;
+  gap: 14px;
+  text-align: center;
+}
+
+.center-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.success-title {
+  color: var(--text);
+}
+
+.center-subtitle {
+  font-size: 14px;
+  color: var(--gray-text);
+  line-height: 1.65;
+  max-width: 280px;
+}
+
+.center-subtitle strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ── Spinner ── */
+
+.spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid #e5e7eb;
+  border-top-color: var(--red);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin-bottom: 8px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Error icon ── */
+
+.error-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #fee2e2;
+  color: #dc2626;
+  font-size: 26px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+/* ── Responsive: slightly more padding on larger screens ── */
+
+@media (min-width: 480px) {
+  #root {
+    background: #f3f4f6;
+  }
+
+  .app-shell {
+    margin: 0 auto;
+    box-shadow: 0 4px 32px rgba(0,0,0,0.15);
+  }
+}
