@@ -1,0 +1,223 @@
+basePath: /api
+definitions:
+  model.ActivateRequest:
+    properties:
+      code:
+        type: string
+    required:
+    - code
+    type: object
+  model.ActivateResponse:
+    properties:
+      activatedAt:
+        type: string
+      activationStatus:
+        type: string
+      externalReferenceId:
+        type: string
+      message:
+        type: string
+      plan:
+        type: string
+      provider:
+        type: string
+      subscriptionStatus:
+        type: string
+      userId:
+        type: string
+    type: object
+  model.ErrorResponse:
+    properties:
+      error:
+        type: string
+      message:
+        type: string
+    type: object
+  model.ProviderInfo:
+    properties:
+      active:
+        type: boolean
+      displayName:
+        type: string
+      name:
+        type: string
+    type: object
+  model.StatusResponse:
+    properties:
+      activatedAt:
+        type: string
+      code:
+        type: string
+      externalReferenceId:
+        type: string
+      message:
+        type: string
+      msisdn:
+        type: string
+      plan:
+        type: string
+      provider:
+        type: string
+      subscriptionRequestId:
+        type: string
+      subscriptionStatus:
+        type: string
+      tokenExpiresAt:
+        type: string
+      userId:
+        type: string
+    type: object
+  model.SubscribeRequest:
+    properties:
+      msisdn:
+        type: string
+      plan:
+        type: string
+      provider:
+        type: string
+      userId:
+        type: string
+    required:
+    - msisdn
+    - plan
+    - provider
+    - userId
+    type: object
+  model.SubscribeResponse:
+    properties:
+      code:
+        type: string
+      message:
+        type: string
+      plan:
+        type: string
+      provider:
+        type: string
+      status:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: Backend service for managing OTT provider subscriptions and activations.
+    Handles the subscribe → activation-link → activate flow for NETPLAY and future
+    providers.
+  title: INDICO OTT Integration Service
+  version: "1.0"
+paths:
+  /activate:
+    post:
+      consumes:
+      - application/json
+      description: Activates a pending subscription using the 6-character code from
+        the activation link. Calls the provider's activate API and updates local state.
+      parameters:
+      - description: Activate request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/model.ActivateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.ActivateResponse'
+        "400":
+          description: Invalid request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Activation code not found
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "409":
+          description: Subscription already activated
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "502":
+          description: Provider API error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: Activate a subscription
+      tags:
+      - subscription
+  /providers:
+    get:
+      description: Returns all OTT providers currently registered in the service.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.ProviderInfo'
+            type: array
+      summary: List registered providers
+      tags:
+      - providers
+  /subscribe:
+    post:
+      consumes:
+      - application/json
+      description: Post-purchase hook called by an external platform. Calls the provider's
+        subscribe API, stores the subscription locally, and returns an SMS-style activation
+        link.
+      parameters:
+      - description: Subscribe request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/model.SubscribeRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/model.SubscribeResponse'
+        "400":
+          description: Invalid request or unsupported provider
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "502":
+          description: Provider API error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: Subscribe to an OTT provider
+      tags:
+      - subscription
+  /subscription-status:
+    get:
+      description: Returns the current subscription status for the given activation
+        code. Falls back to locally cached state if the provider API is unavailable.
+      parameters:
+      - description: 6-character activation code
+        example: A3X9KL
+        in: query
+        name: code
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.StatusResponse'
+        "400":
+          description: Missing code parameter
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "404":
+          description: Activation code not found
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: Get subscription status
+      tags:
+      - subscription
+swagger: "2.0"
